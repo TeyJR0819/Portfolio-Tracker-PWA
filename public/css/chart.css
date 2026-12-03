@@ -195,9 +195,15 @@
   display: inline-flex;
   flex: none;
   align-items: center;
+  overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-bg);
+  transition: border-color var(--duration-fast);
+}
+
+.chart-chip:has([aria-pressed='true']) {
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
 }
 
 .chart-chip-button,
@@ -304,12 +310,25 @@
   background: var(--color-border);
 }
 
+.chart-swatches {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) 0;
+}
+
 .chart-swatch {
   width: 1.25rem;
   height: 1.25rem;
   border: 2px solid transparent;
   border-radius: 50%;
   cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast);
+}
+
+.chart-swatch:hover {
+  transform: scale(1.12);
 }
 
 .chart-swatch[aria-pressed='true'] {
@@ -407,6 +426,14 @@
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-small);
+}
+
+@media (max-width: 63.99rem) {
+  .chart-segmented button,
+  .chart-chip-button,
+  .chart-chip-remove {
+    min-height: var(--touch-target);
+  }
 }
 
 @media (max-width: 40rem) {

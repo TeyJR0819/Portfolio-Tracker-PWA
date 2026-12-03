@@ -5,11 +5,15 @@
   min-height: 100dvh;
 }
 
-/* Header */
-.top-bar {
+/* Sticky header and tabs */
+.chrome-sticky {
   position: sticky;
   top: 0;
   z-index: 20;
+}
+
+/* Header */
+.top-bar {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: var(--space-2) var(--space-3);
@@ -50,9 +54,6 @@
 
 /* Tabs */
 .tab-bar {
-  position: sticky;
-  top: calc(var(--touch-target) + var(--space-5) + var(--safe-top));
-  z-index: 10;
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
@@ -157,10 +158,6 @@
     grid-column: auto;
     grid-row: auto;
     justify-self: start;
-  }
-
-  .tab-bar {
-    top: calc(var(--touch-target) + var(--space-4) + var(--safe-top));
   }
 
   .content {

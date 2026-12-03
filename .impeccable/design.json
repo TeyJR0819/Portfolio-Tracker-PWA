@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T13:39:00Z",
+  "title": "Design System: MYR Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "warm-bullion-gold": {
+        "role": "primary",
+        "displayName": "Warm Bullion Gold",
+        "canonical": "#d9b26f",
+        "tonalRamp": [
+          "oklch(22% 0.03 80)",
+          "oklch(32% 0.05 80)",
+          "oklch(44% 0.07 80)",
+          "oklch(56% 0.09 80)",
+          "oklch(68% 0.10 80)",
+          "oklch(78% 0.10 80)",
+          "oklch(87% 0.07 80)",
+          "oklch(95% 0.03 80)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Accent Ink",
+        "canonical": "#1a1408",
+        "tonalRamp": [
+          "oklch(15% 0.02 80)",
+          "oklch(24% 0.03 80)",
+          "oklch(36% 0.04 80)",
+          "oklch(48% 0.04 80)",
+          "oklch(60% 0.04 80)",
+          "oklch(72% 0.03 80)",
+          "oklch(84% 0.02 80)",
+          "oklch(94% 0.01 80)"
+        ]
+      },
+      "midnight-slate": {
+        "role": "neutral",
+        "displayName": "Midnight Slate",
+        "canonical": "#0b1018",
+        "tonalRamp": [
+          "oklch(15% 0.018 255)",
+          "oklch(22% 0.022 255)",
+          "oklch(32% 0.024 255)",
+          "oklch(44% 0.024 255)",
+          "oklch(58% 0.022 255)",
+          "oklch(72% 0.018 255)",
+          "oklch(85% 0.012 255)",
+          "oklch(95% 0.006 255)"
+        ]
+      },
+      "vault-surface": {
+        "role": "neutral",
+        "displayName": "Vault Surface",
+        "canonical": "#121a26",
+        "tonalRamp": [
+          "oklch(16% 0.020 255)",
+          "oklch(24% 0.024 255)",
+          "oklch(34% 0.026 255)",
+          "oklch(46% 0.026 255)",
+          "oklch(60% 0.022 255)",
+          "oklch(74% 0.018 255)",
+          "oklch(86% 0.012 255)",
+          "oklch(95% 0.006 255)"
+        ]
+      },
+      "vault-surface-raised": {
+        "role": "neutral",
+        "displayName": "Vault Surface Raised",
+        "canonical": "#182233",
+        "tonalRamp": [
+          "oklch(18% 0.024 255)",
+          "oklch(26% 0.028 255)",
+          "oklch(36% 0.030 255)",
+          "oklch(48% 0.028 255)",
+          "oklch(62% 0.024 255)",
+          "oklch(76% 0.018 255)",
+          "oklch(87% 0.012 255)",
+          "oklch(95% 0.006 255)"
+        ]
+      },
+      "hairline-border": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "#243044",
+        "tonalRamp": [
+          "oklch(18% 0.024 255)",
+          "oklch(28% 0.030 255)",
+          "oklch(38% 0.032 255)",
+          "oklch(50% 0.030 255)",
+          "oklch(62% 0.026 255)",
+          "oklch(75% 0.020 255)",
+          "oklch(87% 0.012 255)",
+          "oklch(95% 0.006 255)"
+        ]
+      },
+      "crisp-ivory": {
+        "role": "neutral",
+        "displayName": "Crisp Ivory",
+        "canonical": "#e9eef6",
+        "tonalRamp": [
+          "oklch(18% 0.010 255)",
+          "oklch(28% 0.012 255)",
+          "oklch(40% 0.014 255)",
+          "oklch(54% 0.014 255)",
+          "oklch(68% 0.014 255)",
+          "oklch(80% 0.012 255)",
+          "oklch(90% 0.010 255)",
+          "oklch(96% 0.008 255)"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#94a3b8",
+        "tonalRamp": [
+          "oklch(18% 0.018 255)",
+          "oklch(28% 0.022 255)",
+          "oklch(40% 0.024 255)",
+          "oklch(54% 0.024 255)",
+          "oklch(68% 0.022 255)",
+          "oklch(78% 0.018 255)",
+          "oklch(88% 0.012 255)",
+          "oklch(95% 0.006 255)"
+        ]
+      },
+      "emerald-gain": {
+        "role": "neutral",
+        "displayName": "Emerald Gain",
+        "canonical": "#34d399",
+        "tonalRamp": [
+          "oklch(22% 0.04 162)",
+          "oklch(34% 0.07 162)",
+          "oklch(46% 0.10 162)",
+          "oklch(58% 0.13 162)",
+          "oklch(70% 0.14 162)",
+          "oklch(78% 0.13 162)",
+          "oklch(88% 0.08 162)",
+          "oklch(95% 0.03 162)"
+        ]
+      },
+      "coral-loss": {
+        "role": "neutral",
+        "displayName": "Coral Loss",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "oklch(22% 0.05 22)",
+          "oklch(34% 0.09 22)",
+          "oklch(46% 0.13 22)",
+          "oklch(58% 0.16 22)",
+          "oklch(68% 0.17 22)",
+          "oklch(76% 0.14 22)",
+          "oklch(86% 0.08 22)",
+          "oklch(95% 0.03 22)"
+        ]
+      },
+      "amber-caution": {
+        "role": "neutral",
+        "displayName": "Amber Caution",
+        "canonical": "#fbbf24",
+        "tonalRamp": [
+          "oklch(22% 0.04 82)",
+          "oklch(34% 0.08 82)",
+          "oklch(48% 0.11 82)",
+          "oklch(60% 0.14 82)",
+          "oklch(72% 0.15 82)",
+          "oklch(82% 0.14 82)",
+          "oklch(90% 0.09 82)",
+          "oklch(96% 0.04 82)"
+        ]
+      },
+      "sky-focus": {
+        "role": "neutral",
+        "displayName": "Sky Focus",
+        "canonical": "#8ab4ff",
+        "tonalRamp": [
+          "oklch(22% 0.04 258)",
+          "oklch(34% 0.08 258)",
+          "oklch(46% 0.11 258)",
+          "oklch(58% 0.13 258)",
+          "oklch(70% 0.13 258)",
+          "oklch(78% 0.12 258)",
+          "oklch(88% 0.07 258)",
+          "oklch(95% 0.03 258)"
+        ]
+      },
+      "scrim-veil": {
+        "role": "neutral",
+        "displayName": "Scrim Veil",
+        "canonical": "rgba(5, 8, 13, 0.72)",
+        "tonalRamp": [
+          "oklch(12% 0.015 255)",
+          "oklch(20% 0.018 255)",
+          "oklch(30% 0.020 255)",
+          "oklch(42% 0.020 255)",
+          "oklch(56% 0.018 255)",
+          "oklch(70% 0.014 255)",
+          "oklch(84% 0.010 255)",
+          "oklch(94% 0.005 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Lead portfolio totals and metric card figures with tabular-nums." },
+      "headline": { "displayName": "Headline", "purpose": "Overlay, drawer, and lock-screen titles." },
+      "title": { "displayName": "Title", "purpose": "Top bar brand name and section headers." },
+      "body": { "displayName": "Body", "purpose": "Default prose, table cells, and card content." },
+      "label": { "displayName": "Label", "purpose": "Metric labels, table headers, sync status, and form labels." }
+    },
+    "shadows": [
+      {
+        "name": "metric-hover",
+        "value": "0 14px 34px -12px color-mix(in srgb, #d9b26f 40%, transparent)",
+        "purpose": "Ambient gold-tinted glow when hovering metric cards."
+      },
+      {
+        "name": "fab-float",
+        "value": "0 10px 28px rgba(0, 0, 0, 0.45)",
+        "purpose": "Separates the mobile Add Entry FAB above scrolling content."
+      },
+      {
+        "name": "toast-float",
+        "value": "0 12px 32px rgba(0, 0, 0, 0.5)",
+        "purpose": "Elevates transient toast feedback above the viewport."
+      },
+      {
+        "name": "chart-dropdown",
+        "value": "0 18px 40px -12px rgba(0, 0, 0, 0.6)",
+        "purpose": "Floats Chart tab asset search results above the toolbar."
+      }
+    ],
+    "motion": [
+      { "name": "duration-fast", "value": "160ms", "purpose": "Button presses, row hovers, tab indicator, and focus transitions." },
+      { "name": "duration-medium", "value": "260ms", "purpose": "Tab panel entrance, toast slide-in, and metric card hover lift." },
+      { "name": "duration-overlay", "value": "280ms", "purpose": "Modal and slide-over drawer open/close transitions." },
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default deceleration curve for panels, drawers, and active presses." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "48rem" },
+      { "name": "desktop", "value": "64rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary call to action for adding entries and confirming forms.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><span>Add entry</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; min-width: 2.75rem; padding: 0 1rem; border: 1px solid transparent; border-radius: var(--radius-medium, 0.875rem); background: var(--color-accent, #d9b26f); color: var(--color-accent-ink, #1a1408); font-family: inherit; font-size: 0.9375rem; font-weight: 550; cursor: pointer; transition: background 160ms, transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: color-mix(in srgb, var(--color-accent, #d9b26f) 88%, white); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-focus, #8ab4ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Low-emphasis header and toolbar action button.",
+      "html": "<button class=\"ds-btn-quiet\" type=\"button\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 00-14.3-4.5L4 8.5\"/><path d=\"M4 4v4.5h4.5\"/><path d=\"M4 13a8 8 0 0014.3 4.5L20 15.5\"/><path d=\"M20 20v-4.5h-4.5\"/></svg><span>Refresh</span></button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; min-width: 2.75rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: var(--radius-medium, 0.875rem); background: transparent; color: var(--color-text-muted, #94a3b8); font-family: inherit; font-size: 0.9375rem; font-weight: 550; cursor: pointer; transition: background 160ms, color 160ms, transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-quiet:hover { background: var(--color-surface-raised, #182233); color: var(--color-text, #e9eef6); } .ds-btn-quiet:active { transform: scale(0.97); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--color-focus, #8ab4ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Metric Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat portfolio summary tile with tabular figures and warm hover lift.",
+      "html": "<article class=\"ds-metric-card\"><p class=\"ds-metric-label\">Total Portfolio</p><p class=\"ds-metric-value\">RM 184,920.50</p><p class=\"ds-metric-note ds-positive\">+RM 12,410.20 (+7.19%)</p></article>",
+      "css": ".ds-metric-card { padding: 1rem; border: 1px solid var(--color-border, #243044); border-radius: var(--radius-large, 1.25rem); background: linear-gradient(160deg, var(--color-surface-raised, #182233), var(--color-surface, #121a26)); color: var(--color-text, #e9eef6); transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms, border-color 260ms; } .ds-metric-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--color-accent, #d9b26f) 55%, var(--color-border, #243044)); box-shadow: 0 14px 34px -12px color-mix(in srgb, var(--color-accent, #d9b26f) 40%, transparent); } .ds-metric-label { margin: 0; color: var(--color-text-muted, #94a3b8); font-size: 0.8125rem; font-weight: 500; } .ds-metric-value { margin: 0.5rem 0 0; font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .ds-metric-note { margin: 0.25rem 0 0; font-size: 0.8125rem; font-variant-numeric: tabular-nums; } .ds-positive { color: var(--color-positive, #34d399); }"
+    },
+    {
+      "name": "Form Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Midnight Slate input well sized at 16px to prevent iOS focus zoom.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-amount\">Amount (MYR)</label><input class=\"ds-input\" id=\"ds-amount\" type=\"text\" value=\"5,000.00\" /></div>",
+      "css": ".ds-field { display: grid; gap: 0.5rem; } .ds-field-label { color: var(--color-text, #e9eef6); font-size: 0.8125rem; font-weight: 550; } .ds-input { width: 100%; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--color-border, #243044); border-radius: var(--radius-medium, 0.875rem); background: var(--color-bg, #0b1018); color: var(--color-text, #e9eef6); font-family: inherit; font-size: 1rem; transition: border-color 160ms; } .ds-input:focus { border-color: var(--color-focus, #8ab4ff); outline: none; } .ds-input:focus-visible { outline: 2px solid var(--color-focus, #8ab4ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tab Navigation",
+      "kind": "nav",
+      "refersTo": "tab-button",
+      "description": "Horizontal tab strip with 2px Warm Bullion Gold active underline.",
+      "html": "<nav class=\"ds-tab-list\" aria-label=\"Views\"><button class=\"ds-tab\" aria-selected=\"true\" type=\"button\">Summary</button><button class=\"ds-tab\" aria-selected=\"false\" type=\"button\">Stocks</button><button class=\"ds-tab\" aria-selected=\"false\" type=\"button\">Chart</button></nav>",
+      "css": ".ds-tab-list { display: flex; border-bottom: 1px solid var(--color-border, #243044); background: var(--color-bg, #0b1018); } .ds-tab { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--color-text-muted, #94a3b8); font-family: inherit; font-size: 0.9375rem; font-weight: 550; cursor: pointer; transition: color 160ms, border-color 160ms; } .ds-tab:hover { color: var(--color-text, #e9eef6); } .ds-tab[aria-selected='true'] { border-bottom-color: var(--color-accent, #d9b26f); color: var(--color-text, #e9eef6); } .ds-tab:focus-visible { outline: 2px solid var(--color-focus, #8ab4ff); outline-offset: -2px; }"
+    },
+    {
+      "name": "Chart Watchlist Chip",
+      "kind": "chip",
+      "description": "Pill chip for switching between held assets and watchlist symbols in the Chart tab.",
+      "html": "<span class=\"ds-chip\"><button class=\"ds-chip-btn\" aria-pressed=\"true\" type=\"button\">VOO</button><button class=\"ds-chip-btn\" aria-pressed=\"false\" type=\"button\">BTC</button></span>",
+      "css": ".ds-chip { display: inline-flex; gap: 0.5rem; } .ds-chip-btn { min-height: 2rem; padding: 0 0.75rem; border: 1px solid var(--color-border, #243044); border-radius: 999px; background: var(--color-bg, #0b1018); color: var(--color-text-muted, #94a3b8); font-family: inherit; font-size: 0.8125rem; cursor: pointer; transition: background 160ms, color 160ms; } .ds-chip-btn:hover { color: var(--color-text, #e9eef6); } .ds-chip-btn[aria-pressed='true'] { background: color-mix(in srgb, var(--color-accent, #d9b26f) 22%, transparent); color: var(--color-text, #e9eef6); } .ds-chip-btn:focus-visible { outline: 2px solid var(--color-focus, #8ab4ff); outline-offset: 1px; }"
+    },
+    {
+      "name": "Mobile Floating Add Button",
+      "kind": "custom",
+      "refersTo": "fab",
+      "description": "Circular Warm Bullion Gold FAB pinned bottom-right on mobile viewports.",
+      "html": "<button class=\"ds-fab\" type=\"button\" aria-label=\"Add entry\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button>",
+      "css": ".ds-fab { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 0; border-radius: 50%; background: var(--color-accent, #d9b26f); color: var(--color-accent-ink, #1a1408); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); cursor: pointer; transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-fab:active { transform: scale(0.94); } .ds-fab:focus-visible { outline: 2px solid var(--color-focus, #8ab4ff); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Private Vault",
+    "overview": "MYR Portfolio is designed as a calm, low-glare personal financial instrument. Deep midnight-slate surfaces absorb screen glare during quick mobile check-ins and late-night charting sessions, while warm bullion-gold accents mark only primary actions and active states.\n\nEvery layout decision favours scanability and numerical precision over decorative flourish. Figures align cleanly in tabular columns, borders stay crisp at 1px, and surfaces remain flat at rest so real portfolio data—balances, cost basis, P&L, and candlestick price action—commands the eye immediately.",
+    "keyCharacteristics": [
+      "Dark-only palette anchored in Midnight Slate and Warm Bullion Gold.",
+      "System sans-serif typography with strict tabular numerals (tabular-nums) for all financial values.",
+      "Flat-by-default tonal layering with 1px hairline borders; lift and shadow reserved for hover states and floating overlays.",
+      "Mobile-first 44px (2.75rem) touch targets and safe-area-aware sticky chrome."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Scarcity Rule",
+        "body": "Warm Bullion Gold (warm-bullion-gold) is reserved for primary actions, active selection indicators, and focus/progress cues—never as a broad card background or decorative fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic P&L Rule",
+        "body": "Emerald Gain and Coral Loss communicate financial direction exclusively; never repurpose them as generic brand accents.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Alignment Rule",
+        "body": "Every numeric metric, currency amount, quantity, and table figure must set font-variant-numeric: tabular-nums so columns align vertically across RM and USD toggles.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Zoom Input Rule",
+        "body": "Form inputs and selects stay at 1rem (16px) minimum font size so iOS Safari never zooms the viewport on focus.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Cards, tables, and inputs sit flat at rest with a 1px border; reserve shadows for hover feedback and floating overlays (FAB, toasts, dropdowns).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do enforce font-variant-numeric: tabular-nums on every financial value, table cell, and preview line.",
+      "Do honour prefers-reduced-motion: reduce by collapsing all animations and transitions (implemented in public/css/animations.css).",
+      "Do preserve 2.75rem (44px) minimum touch targets and safe-area-inset-* padding for installed mobile PWA usage.",
+      "Do use CSS custom properties from public/css/base.css rather than hardcoding hex values in component stylesheets."
+    ],
+    "donts": [
+      "Don't add resting drop shadows to standard cards, tables, or form containers—keep them flat with 1px borders.",
+      "Don't introduce a second brand accent colour or use Warm Bullion Gold as a large surface background.",
+      "Don't drop form input font sizes below 1rem (16px), which triggers unwanted viewport zoom on iOS.",
+      "Don't add build-tool-dependent CSS syntax (Tailwind utilities, Sass, CSS-in-JS); all styles must remain native CSS."
+    ]
+  }
+}

@@ -57,6 +57,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scrollbar-color: var(--color-border) transparent;
+  scrollbar-width: thin;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+  color: var(--color-text);
 }
 
 body {
@@ -65,6 +72,7 @@ body {
   min-height: 100dvh;
   background: var(--color-bg);
   color: var(--color-text);
+  caret-color: var(--color-accent);
   font-family: var(--font-sans);
   font-size: var(--text-body);
   line-height: 1.5;
