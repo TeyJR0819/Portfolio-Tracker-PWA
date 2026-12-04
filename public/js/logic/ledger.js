@@ -32,6 +32,7 @@ export const ENTRY_KINDS = Object.freeze([
   { kind: 'cashout', label: 'Cash out to outside' },
   { kind: 'mmf_gain', label: 'MMF gain' },
   { kind: 'adjust', label: 'Adjust balance' },
+  { kind: 'adjust_cost', label: 'Adjust total cost' },
 ]);
 
 export const OUTSIDE = 'Outside';
@@ -410,6 +411,52 @@ function planAdjustment(input, context) {
   return { changes: [{ before: position, after }], record, previewLines };
 }
 
+// ---------- Adjust total cost ----------
+
+// Sets the total cost of a holding to the amount the person states. The quantity and the realised profit stay the same,
+// so only the unrealised profit and the average cost per unit change. Inputs: broker, asset, total (the new total cost,
+// in the account's currency after applyEntryCurrency).
+function planCostAdjustment(input, context) {
+  const entry = findAsset(input.asset);
+  if (!entry || !['Crypto', 'Stocks', 'MMF'].includes(entry.category)) throw new Error('Choose an asset.');
+  const newTotal = requireZeroOrMore(input.total, 'Enter the new total cost (zero or more).');
+
+  const currency = getBrokerCurrency(input.broker);
+  const rate = context.rateFor(currency);
+  const position = context.getPosition(input.broker, input.asset);
+  if (position.qty <= QUANTITY_EPSILON) throw new Error(`You hold no ${input.asset} at ${input.broker}, so there is no cost to adjust.`);
+
+  const costMyr = roundTo(newTotal * rate, MONEY_DECIMALS);
+  const change = costMyr - position.costMyr;
+  if (Math.abs(change) < 0.005) throw new Error('The total cost already has this value.');
+
+  const after = { ...position, costMyr };
+
+  const previewLines = [
+    line('Quantity (unchanged)', formatQuantity(position.qty, 6)),
+    line('Current total cost', formatRm(position.costMyr)),
+    line('New total cost', formatRm(costMyr)),
+    ...(currency === BASE_CURRENCY ? [] : [line(`New total cost (${currency})`, formatForeign(newTotal, currency))]),
+    ...rateLine(currency, rate),
+    line('Change in total cost', formatSignedRm(change)),
+    line('New average cost', formatRm(costMyr / position.qty)),
+  ];
+
+  const record = buildRecord(input, {
+    broker: input.broker,
+    asset: input.asset,
+    price: newTotal / position.qty,
+    currency,
+    rate,
+    totalMyr: costMyr,
+    amountFrom: position.costMyr,
+    amountTo: costMyr,
+    note: String(input.note ?? '').trim().slice(0, 200) || `Total cost set to RM ${costMyr.toFixed(2)}`,
+  });
+
+  return { changes: [{ before: position, after }], record, previewLines };
+}
+
 // ---------- Currency of the typed amounts ----------
 
 // The person may type amounts in RM or USD even when the account works in another currency (for example RM for an
@@ -419,7 +466,7 @@ const CONVERTED_MONEY_FIELDS = ['total', 'fee', 'amount', 'balance'];
 const CONVERTED_PRICE_DECIMALS = 6;
 
 function findAccountCurrency(input) {
-  if (input.kind === 'buy' || input.kind === 'sell') {
+  if (input.kind === 'buy' || input.kind === 'sell' || input.kind === 'adjust_cost') {
     return findAsset(input.asset)?.category === 'MMF' ? null : getBrokerCurrency(input.broker);
   }
   if (['deposit', 'cashout', 'adjust'].includes(input.kind)) return findAccount(input.account)?.currency ?? null;
@@ -453,6 +500,7 @@ const PLANNERS = Object.freeze({
   cashout: planOutsideMovement,
   mmf_gain: planMmfGain,
   adjust: planAdjustment,
+  adjust_cost: planCostAdjustment,
 });
 
 // Throws an Error with a sentence for the user when the entry is not valid.

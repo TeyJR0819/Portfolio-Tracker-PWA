@@ -290,6 +290,7 @@ Choose **Add entry** and pick a type. Every entry can carry a date and a note.
 | Cash out to outside | Takes money out of the portfolio, such as spending, from one account. |
 | MMF gain | Adds a gain to the money market fund balance. The principal stays the same, so the gain shows as profit. |
 | Adjust balance | Sets an account to the balance that the bank or broker shows. |
+| Adjust total cost | Sets the total cost of one holding (crypto, stock or MMF) to the amount you type. The quantity and the realised profit stay the same. The average cost and the unrealised profit follow the new total. |
 
 For a buy or a sell, enter either the price per unit or the total amount. With the total, the app works out the cost per unit. The option "Deduct from cash" can be switched off to record an old trade without touching cash.
 
@@ -301,7 +302,7 @@ For a buy or a sell, enter either the price per unit or the total amount. With t
 | Pionex (crypto and Pionex Cash) | USDT | RM |
 | Luno, Moomoo, Webull and Bank | RM | RM |
 
-In the Add entry form, **Currency of the amounts** lets you type a Buy, Sell, Deposit, Cash out or Adjust balance in RM or USD, whatever the account works in. The app converts the amounts to the account's own currency at the current rate and shows the rate in the preview. Transfers, MMF entries and MMF gains keep each amount in its own account's currency.
+In the Add entry form, **Currency of the amounts** lets you type a Buy, Sell, Deposit, Cash out, Adjust balance or Adjust total cost in RM or USD, whatever the account works in. The app converts the amounts to the account's own currency at the current rate and shows the rate in the preview. Transfers, MMF entries and MMF gains keep each amount in its own account's currency.
 
 The form shows the exchange rate used. The cost basis is fixed at the rate of the day of the entry. The USD rate comes from Yahoo Finance. The USDT rate comes from CoinGecko. If only one of them is available, it stands in for the other. USD and USDT cash balances are valued at the current rate, so their profit or loss includes the exchange-rate effect. This effect becomes realised when the cash is moved or spent.
 

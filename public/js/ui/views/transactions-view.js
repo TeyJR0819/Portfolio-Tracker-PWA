@@ -4,7 +4,7 @@
 
 import { ENTRY_KINDS } from '../../logic/ledger.js';
 import { findAccount } from '../../logic/catalog.js';
-import { formatForeign, formatNumber, formatQuantity, formatSignedAmount } from '../../logic/format.js';
+import { formatForeign, formatNumber, formatQuantity, formatRm, formatSignedAmount } from '../../logic/format.js';
 import { byId, createElement } from '../dom.js';
 import { renderTable } from '../table.js';
 
@@ -16,6 +16,7 @@ const TYPE_NAMES = Object.freeze({
   cashout: 'Cash out',
   mmf_gain: 'MMF gain',
   adjust: 'Adjustment',
+  adjust_cost: 'Cost adjustment',
 });
 
 const ALL_TYPES = 'all';
@@ -34,6 +35,8 @@ function describe(record) {
       return `Into ${record.toAccount}`;
     case 'cashout':
       return `From ${record.fromAccount}`;
+    case 'adjust_cost':
+      return `${record.asset} total cost (${record.broker})`;
     default:
       return record.asset;
   }
@@ -55,6 +58,8 @@ function describeAmount(record) {
       if (findAccount(record.asset)) return `${sign}${formatForeign(Math.abs(record.qty), record.currency)}`;
       return `${sign}${formatQuantity(Math.abs(record.qty), 6)} ${record.asset}`;
     }
+    case 'adjust_cost':
+      return `${formatRm(record.amountFrom)} to ${formatRm(record.amountTo)}`;
     case 'mmf_gain':
       return `+${formatForeign(record.qty, record.currency)}`;
     default:

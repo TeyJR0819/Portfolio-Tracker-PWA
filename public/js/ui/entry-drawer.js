@@ -13,7 +13,7 @@ import {
   getTradableAssetsForBroker,
   getTradingBrokers,
 } from '../logic/catalog.js';
-import { formatForeign, formatQuantity } from '../logic/format.js';
+import { formatForeign, formatQuantity, formatRm } from '../logic/format.js';
 import { ENTRY_KINDS, planEntry } from '../logic/ledger.js';
 import { saveEntry } from '../services/database.js';
 import { getBasePortfolio, getState } from '../state.js';
@@ -52,6 +52,7 @@ export function initEntryDrawer({ onSaved }) {
     quantity: byId('entry-quantity'),
     price: byId('entry-price'),
     total: byId('entry-total'),
+    cost: byId('entry-cost'),
     fee: byId('entry-fee'),
     useCash: byId('entry-use-cash'),
     from: byId('entry-from'),
@@ -72,6 +73,7 @@ export function initEntryDrawer({ onSaved }) {
   const getKind = () => fields.kind.value;
   const getMode = () => form.elements['entry-mode'].value;
   const isTrade = () => TRADE_KINDS.includes(getKind());
+  const isCostAdjustment = () => getKind() === 'adjust_cost';
   const getPositions = () => getState().positions;
   const getEntryCurrency = () => fields.currency.value || BASE_CURRENCY;
   const getRate = (currency) => (currency === BASE_CURRENCY ? 1 : findRate(getState().marketPrices, currency));
@@ -88,7 +90,7 @@ export function initEntryDrawer({ onSaved }) {
       qty: parseNumber(fields.quantity.value),
       entryMode: getMode(),
       price: parseNumber(fields.price.value),
-      total: parseNumber(fields.total.value),
+      total: parseNumber(isCostAdjustment() ? fields.cost.value : fields.total.value),
       fee: parseNumber(fields.fee.value),
       useCash: fields.useCash.checked,
       fromAccount: fields.from.value,
@@ -108,6 +110,7 @@ export function initEntryDrawer({ onSaved }) {
       const amountBox = input.entryMode === 'total' ? input.total : input.price;
       return !Number.isNaN(input.qty) && !Number.isNaN(amountBox);
     }
+    if (input.kind === 'adjust_cost') return !Number.isNaN(input.total);
     if (input.kind === 'transfer') return !Number.isNaN(input.amountSent) && !Number.isNaN(input.amountReceived);
     return !Number.isNaN(input.amount);
   }
@@ -170,6 +173,23 @@ export function initEntryDrawer({ onSaved }) {
     byId('entry-holding').textContent = held + cash;
   }
 
+  // Shows what is held and what it cost, in RM and in the chosen currency, so the new total can be compared with it.
+  function updateCostLabels() {
+    const unit = unitName(getEntryCurrency());
+    const entryRate = getRate(getEntryCurrency());
+    const position = getPositions().find((item) => item.broker === fields.broker.value && item.asset === fields.asset.value);
+
+    setLabel('entry-cost-label', `New total cost (${unit})`);
+    byId('entry-holding').textContent = `Held: ${formatQuantity(position?.qty ?? 0, 6)} ${fields.asset.value}`;
+
+    let help = 'You hold none of this asset, so there is no cost to adjust.';
+    if (position && position.qty > 0) {
+      const costInUnit = getEntryCurrency() !== BASE_CURRENCY && entryRate ? ` (${formatForeign(position.costMyr / entryRate, getEntryCurrency())})` : '';
+      help = `Current total cost: ${formatRm(position.costMyr)}${costInUnit}. The quantity and the realised profit stay the same.`;
+    }
+    byId('entry-cost-help').textContent = help;
+  }
+
   function updateTransferLabels() {
     const from = findAccount(fields.from.value);
     const to = findAccount(fields.to.value);
@@ -223,7 +243,7 @@ export function initEntryDrawer({ onSaved }) {
   // The currency the chosen broker or account works in. Null when the amounts are not converted
   // (a transfer, an MMF gain, or an MMF buy or sell, which are fixed to their own currency).
   function getAccountCurrency() {
-    if (isTrade()) return findAsset(fields.asset.value)?.category === 'MMF' ? null : getBrokerCurrency(fields.broker.value);
+    if (isTrade() || isCostAdjustment()) return findAsset(fields.asset.value)?.category === 'MMF' ? null : getBrokerCurrency(fields.broker.value);
     if (['deposit', 'cashout', 'adjust'].includes(getKind())) return findAccount(fields.account.value)?.currency ?? null;
     return null;
   }
@@ -286,6 +306,8 @@ export function initEntryDrawer({ onSaved }) {
     if (isTrade()) {
       updateTradeLabels();
       if (resetPrice) fillMarketPrice();
+    } else if (isCostAdjustment()) {
+      updateCostLabels();
     } else if (kind === 'transfer') {
       updateTransferLabels();
       fillReceivedAmount();
@@ -352,7 +374,7 @@ export function initEntryDrawer({ onSaved }) {
     updatePreview();
   });
 
-  [fields.quantity, fields.price, fields.total, fields.fee, fields.received, fields.amount, fields.date, fields.note].forEach(
+  [fields.quantity, fields.price, fields.total, fields.cost, fields.fee, fields.received, fields.amount, fields.date, fields.note].forEach(
     (input) => input.addEventListener('input', updatePreview),
   );
   fields.useCash.addEventListener('change', updatePreview);

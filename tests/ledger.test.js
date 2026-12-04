@@ -310,3 +310,50 @@ test('entry currency: a transfer and an MMF buy ignore the choice', () => {
   const mmf = plan({ kind: 'buy', broker: 'Moomoo', asset: 'Moomoo MMF', qty: 100, entryMode: 'price', price: 1, fee: 0, useCash: false, entryCurrency: 'USD' });
   assert.equal(after(mmf, 'Moomoo MMF').qty, 3100);
 });
+
+
+// ---------- Adjust total cost ----------
+
+test('adjusting the total cost changes only the cost, not the quantity or the realised profit', () => {
+  const result = plan({ kind: 'adjust_cost', broker: 'Luno', asset: 'BTC', total: 250000 });
+  const btc = after(result, 'BTC');
+  assert.equal(btc.qty, 2);
+  assert.equal(btc.costMyr, 250000);
+  assert.equal(btc.realisedPl, 0);
+  assert.equal(result.changes.length, 1);
+  assert.equal(result.record.kind, 'adjust_cost');
+  assert.equal(result.record.amountFrom, 200000);
+  assert.equal(result.record.amountTo, 250000);
+  assert.ok(result.previewLines.some((line) => line.label === 'New average cost' && line.value === 'RM 125,000.00'));
+});
+
+test('a cost typed in USD is converted to RM at the current rate', () => {
+  const result = plan({ kind: 'adjust_cost', broker: 'IBKR', asset: 'VOO', total: 1500, entryCurrency: 'USD' });
+  assert.equal(after(result, 'VOO').costMyr, 6000); // 1500 x 4
+  assert.equal(after(result, 'VOO').qty, 2);
+});
+
+test('a cost typed in RM at a USD broker is stored as the same RM amount', () => {
+  const result = plan({ kind: 'adjust_cost', broker: 'IBKR', asset: 'VOO', total: 6000, entryCurrency: 'MYR' });
+  assert.equal(after(result, 'VOO').costMyr, 6000);
+  assert.equal(result.record.currency, 'USD');
+  assert.equal(result.record.price, 750); // USD 1500 for 2 units
+});
+
+test('a USD cost works for a stock held at an RM broker', () => {
+  const positions = [...createPositions(), position('Moomoo', 'VOO', 'Stocks', 3, 5000, 0, 9)];
+  const result = planEntry(
+    { kind: 'adjust_cost', tradeDate: '2026-10-28', broker: 'Moomoo', asset: 'VOO', total: 1500, entryCurrency: 'USD' },
+    { positions, marketPrices: RATES },
+  );
+  assert.equal(after(result, 'VOO').costMyr, 6000);
+  assert.equal(after(result, 'VOO').qty, 3);
+});
+
+test('adjusting the total cost refuses a missing holding, an unchanged cost and a negative cost', () => {
+  assert.throws(() => plan({ kind: 'adjust_cost', broker: 'Luno', asset: 'ETH', total: 100 }), /no ETH at Luno/);
+  assert.throws(() => plan({ kind: 'adjust_cost', broker: 'Luno', asset: 'BTC', total: 200000 }), /already has this value/);
+  assert.throws(() => plan({ kind: 'adjust_cost', broker: 'Luno', asset: 'BTC', total: -5 }), /zero or more/);
+  assert.throws(() => plan({ kind: 'adjust_cost', broker: 'Luno', asset: 'BTC', total: NaN }), /zero or more/);
+  assert.throws(() => plan({ kind: 'adjust_cost', broker: 'Luno', asset: 'Luno Cash', total: 100 }), /Choose an asset/);
+});

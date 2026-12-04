@@ -571,7 +571,7 @@
       </div>
     </div>
 
-    <!-- Entry drawer: buy, sell, transfer, deposit, cash out, MMF gain, adjust balance -->
+    <!-- Entry drawer: buy, sell, transfer, deposit, cash out, MMF gain, adjust balance, adjust total cost -->
     <div class="overlay overlay-drawer" id="entry-drawer" role="dialog" aria-modal="true" aria-labelledby="entry-title" hidden>
       <div class="overlay-panel">
         <div class="drawer-header">
@@ -597,14 +597,14 @@
             </div>
           </div>
 
-          <div class="field" id="entry-currency-field" data-kinds="buy sell deposit cashout adjust">
+          <div class="field" id="entry-currency-field" data-kinds="buy sell deposit cashout adjust adjust_cost">
             <label for="entry-currency">Currency of the amounts</label>
             <select id="entry-currency"></select>
             <p class="field-help" id="entry-currency-help"></p>
           </div>
 
-          <!-- Buy and sell -->
-          <div class="form" data-kinds="buy sell">
+          <!-- Buy, sell and adjust total cost: the broker and the asset -->
+          <div class="form" data-kinds="buy sell adjust_cost">
             <div class="field-row">
               <div class="field">
                 <label for="entry-broker">Broker</label>
@@ -617,38 +617,48 @@
             </div>
             <p class="field-help" id="entry-holding"></p>
 
-            <div class="field">
-              <label for="entry-quantity">Quantity</label>
-              <input id="entry-quantity" type="number" inputmode="decimal" step="any" min="0" placeholder="0.000000" />
+            <!-- Adjust total cost -->
+            <div class="field" data-kinds="adjust_cost">
+              <label for="entry-cost" id="entry-cost-label">New total cost</label>
+              <input id="entry-cost" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" />
+              <p class="field-help" id="entry-cost-help"></p>
             </div>
 
-            <fieldset class="segmented">
-              <legend class="visually-hidden">How to enter the amount</legend>
-              <input type="radio" name="entry-mode" id="entry-mode-price" value="price" checked />
-              <label for="entry-mode-price">Price per unit</label>
-              <input type="radio" name="entry-mode" id="entry-mode-total" value="total" />
-              <label for="entry-mode-total">Total amount</label>
-            </fieldset>
-
-            <div class="field-row">
-              <div class="field" id="entry-price-field">
-                <label for="entry-price" id="entry-price-label">Price per unit</label>
-                <input id="entry-price" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" />
-              </div>
-              <div class="field" id="entry-total-field" hidden>
-                <label for="entry-total" id="entry-total-label">Total amount</label>
-                <input id="entry-total" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" />
-              </div>
+            <!-- Buy and sell -->
+            <div class="form" data-kinds="buy sell">
               <div class="field">
-                <label for="entry-fee" id="entry-fee-label">Fee (optional)</label>
-                <input id="entry-fee" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" />
+                <label for="entry-quantity">Quantity</label>
+                <input id="entry-quantity" type="number" inputmode="decimal" step="any" min="0" placeholder="0.000000" />
               </div>
-            </div>
 
-            <label class="checkbox" id="entry-use-cash-field">
-              <input type="checkbox" id="entry-use-cash" checked />
-              <span id="entry-use-cash-label">Use broker cash</span>
-            </label>
+              <fieldset class="segmented">
+                <legend class="visually-hidden">How to enter the amount</legend>
+                <input type="radio" name="entry-mode" id="entry-mode-price" value="price" checked />
+                <label for="entry-mode-price">Price per unit</label>
+                <input type="radio" name="entry-mode" id="entry-mode-total" value="total" />
+                <label for="entry-mode-total">Total amount</label>
+              </fieldset>
+
+              <div class="field-row">
+                <div class="field" id="entry-price-field">
+                  <label for="entry-price" id="entry-price-label">Price per unit</label>
+                  <input id="entry-price" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" />
+                </div>
+                <div class="field" id="entry-total-field" hidden>
+                  <label for="entry-total" id="entry-total-label">Total amount</label>
+                  <input id="entry-total" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" />
+                </div>
+                <div class="field">
+                  <label for="entry-fee" id="entry-fee-label">Fee (optional)</label>
+                  <input id="entry-fee" type="number" inputmode="decimal" step="any" min="0" placeholder="0.00" />
+                </div>
+              </div>
+
+              <label class="checkbox" id="entry-use-cash-field">
+                <input type="checkbox" id="entry-use-cash" checked />
+                <span id="entry-use-cash-label">Use broker cash</span>
+              </label>
+            </div>
           </div>
 
           <!-- Transfer -->
