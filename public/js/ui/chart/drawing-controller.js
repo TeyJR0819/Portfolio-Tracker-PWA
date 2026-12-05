@@ -29,6 +29,7 @@ export function createDrawingController({ container, engine, onChange, onToolDon
   let magnet = false;
   let draft = null; // a drawing being placed: { id: 'draft', type, color, points }
   let gesture = null; // { mode: 'draw' | 'move' | 'handle', ... }
+  let activePointerId = null;
   let claimed = false;
   let hoverFrame = 0;
 
@@ -69,6 +70,7 @@ export function createDrawingController({ container, engine, onChange, onToolDon
     const finished = createDrawing(draft.type, draft.points.map((point) => ({ ...point })), draft.color);
     draft = null;
     gesture = null;
+    activePointerId = null;
     commit([...drawings, finished]);
     tool = null;
     selectedId = finished.id;
@@ -80,6 +82,7 @@ export function createDrawingController({ container, engine, onChange, onToolDon
   function cancelDraft() {
     draft = null;
     gesture = null;
+    activePointerId = null;
     sync();
   }
 
@@ -87,6 +90,7 @@ export function createDrawingController({ container, engine, onChange, onToolDon
 
   function handlePointerDown(event) {
     if (event.button !== undefined && event.button !== 0) return;
+    if (activePointerId !== null && event.pointerId !== activePointerId) return;
     const position = pointerPosition(event);
     if (!isInsideMainPane(position)) return;
     const width = engine.mainPaneBounds().width;
@@ -107,6 +111,7 @@ export function createDrawingController({ container, engine, onChange, onToolDon
         finishDraft();
         return;
       }
+      activePointerId = event.pointerId;
       draft = { id: 'draft', type: tool, color, points: [point, point] };
       gesture = { mode: 'draw', startX: position.x, startY: position.y };
       sync();
@@ -120,6 +125,7 @@ export function createDrawingController({ container, engine, onChange, onToolDon
     }
 
     claim(event);
+    activePointerId = event.pointerId;
     select(hit.drawing.id);
     const start = engine.unproject(position.x, position.y);
     gesture = { mode: hit.handleIndex >= 0 ? 'handle' : 'move', id: hit.drawing.id, handleIndex: hit.handleIndex, original: hit.drawing, start, moved: false };
@@ -136,6 +142,7 @@ export function createDrawingController({ container, engine, onChange, onToolDon
       if (container.contains(event.target)) scheduleHoverCheck(event);
       return;
     }
+    if (activePointerId !== null && event.pointerId !== activePointerId) return;
     const position = pointerPosition(event);
     const point = toPoint(position);
     if (!point) return;
@@ -157,6 +164,8 @@ export function createDrawingController({ container, engine, onChange, onToolDon
   }
 
   function handlePointerUp(event) {
+    if (activePointerId !== null && event.pointerId !== activePointerId) return;
+    activePointerId = null;
     if (!claimed && !gesture) return;
     claimed = false;
     if (!gesture) return;
@@ -176,6 +185,7 @@ export function createDrawingController({ container, engine, onChange, onToolDon
 
   function handlePointerCancel() {
     claimed = false;
+    activePointerId = null;
     if (draft) cancelDraft();
     else if (gesture) {
       drawings = drawings.map((item) => (item.id === gesture.id ? gesture.original : item));
@@ -217,9 +227,11 @@ export function createDrawingController({ container, engine, onChange, onToolDon
   container.addEventListener('pointerdown', handlePointerDown, true);
   container.addEventListener('mousedown', blockChartEvent, true);
   container.addEventListener('touchstart', blockChartEvent, { capture: true, passive: false });
+  container.addEventListener('lostpointercapture', handlePointerCancel);
   window.addEventListener('pointermove', handlePointerMove);
   window.addEventListener('pointerup', handlePointerUp);
   window.addEventListener('pointercancel', handlePointerCancel);
+  window.addEventListener('blur', handlePointerCancel);
   document.addEventListener('keydown', handleKeyDown);
 
   // ---------- Controls used by the toolbar ----------
@@ -268,6 +280,7 @@ export function createDrawingController({ container, engine, onChange, onToolDon
       drawings = list;
       draft = null;
       gesture = null;
+      activePointerId = null;
       selectedId = null;
       onSelectionChange?.(null);
       sync();
@@ -277,9 +290,11 @@ export function createDrawingController({ container, engine, onChange, onToolDon
       container.removeEventListener('pointerdown', handlePointerDown, true);
       container.removeEventListener('mousedown', blockChartEvent, true);
       container.removeEventListener('touchstart', blockChartEvent, { capture: true });
+      container.removeEventListener('lostpointercapture', handlePointerCancel);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
       window.removeEventListener('pointercancel', handlePointerCancel);
+      window.removeEventListener('blur', handlePointerCancel);
       document.removeEventListener('keydown', handleKeyDown);
       cancelAnimationFrame(hoverFrame);
       container.classList.remove('is-tool-active', 'is-editing', 'is-over-drawing');

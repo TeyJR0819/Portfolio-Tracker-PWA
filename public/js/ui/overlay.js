@@ -1,5 +1,5 @@
-// Overlays: the setup wizard, the lock screen and the transaction drawer.
-// Each one is a full-screen layer in index.html that fades or slides in.
+// Overlays: the setup wizard, the lock screen, dialogs and the transaction drawer.
+// Maintains a stack so only the topmost overlay handles Escape and focus trapping.
 
 import { byId } from './dom.js';
 
@@ -7,21 +7,29 @@ import { byId } from './dom.js';
 const CLOSE_DELAY_MS = 280;
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
 
-let openCount = 0;
+const overlayStack = [];
 
-export function createOverlay(id, { dismissible = true, onClose = null } = {}) {
+export function hasOpenOverlay() {
+  return overlayStack.length > 0;
+}
+
+export function createOverlay(id, { dismissible = true, beforeClose = null, onClose = null } = {}) {
   const root = byId(id);
   let returnFocusTo = null;
   let closeTimer = null;
-  let isCounted = false; // true while this overlay is included in openCount
+  let isCheckingClose = false;
+
+  const isTopOverlay = () => overlayStack[overlayStack.length - 1] === root;
 
   function getFocusable() {
     return [...root.querySelectorAll(FOCUSABLE)].filter((element) => !element.closest('[hidden]'));
   }
 
   function handleKeydown(event) {
+    if (!isTopOverlay()) return;
     if (event.key === 'Escape' && dismissible) {
-      close();
+      event.preventDefault();
+      requestClose();
       return;
     }
     if (event.key !== 'Tab') return;
@@ -47,13 +55,13 @@ export function createOverlay(id, { dismissible = true, onClose = null } = {}) {
   function open({ focusSelector = null } = {}) {
     clearTimeout(closeTimer);
     closeTimer = null;
-    if (!isCounted) {
-      isCounted = true;
-      openCount += 1;
+    if (!overlayStack.includes(root)) {
+      overlayStack.push(root);
       returnFocusTo = document.activeElement;
     }
     root.hidden = false;
     document.body.classList.add('is-scroll-locked');
+    document.removeEventListener('keydown', handleKeydown);
     document.addEventListener('keydown', handleKeydown);
 
     requestAnimationFrame(() => {
@@ -63,17 +71,36 @@ export function createOverlay(id, { dismissible = true, onClose = null } = {}) {
     });
   }
 
-  function close() {
+  async function requestClose() {
+    if (root.hidden || closeTimer !== null || isCheckingClose) return;
+    if (beforeClose) {
+      isCheckingClose = true;
+      let allowed = true;
+      try {
+        allowed = await beforeClose();
+      } finally {
+        isCheckingClose = false;
+      }
+      if (!allowed) return;
+    }
+    close({ force: true });
+  }
+
+  function close({ force = false } = {}) {
+    if (!force && beforeClose) {
+      requestClose();
+      return;
+    }
     if (root.hidden || closeTimer !== null) return;
     root.classList.remove('is-open');
     document.removeEventListener('keydown', handleKeydown);
 
     closeTimer = setTimeout(() => {
       closeTimer = null;
-      isCounted = false;
+      const index = overlayStack.lastIndexOf(root);
+      if (index !== -1) overlayStack.splice(index, 1);
       root.hidden = true;
-      openCount = Math.max(0, openCount - 1);
-      if (openCount === 0) document.body.classList.remove('is-scroll-locked');
+      if (overlayStack.length === 0) document.body.classList.remove('is-scroll-locked');
       returnFocusTo?.focus?.();
       onClose?.();
     }, CLOSE_DELAY_MS);
@@ -81,9 +108,9 @@ export function createOverlay(id, { dismissible = true, onClose = null } = {}) {
 
   if (dismissible) {
     root.addEventListener('click', (event) => {
-      if (event.target === root) close();
+      if (event.target === root) requestClose();
     });
-    root.querySelectorAll('[data-overlay-close]').forEach((button) => button.addEventListener('click', close));
+    root.querySelectorAll('[data-overlay-close]').forEach((button) => button.addEventListener('click', requestClose));
   }
 
   return { open, close, root };

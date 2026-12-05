@@ -20,6 +20,7 @@ import {
 } from '../../services/chart-store.js';
 import { getDisplayCurrency, getState, getUsdRate } from '../../state.js';
 import { byId, createElement } from '../dom.js';
+import { confirmAction } from '../confirm-dialog.js';
 import { createChartEngine } from '../chart/chart-engine.js';
 import { createDrawingController } from '../chart/drawing-controller.js';
 import { showToast } from '../toast.js';
@@ -178,6 +179,7 @@ function removeFromWatchlist(id) {
 function hideResults() {
   elements.results.hidden = true;
   elements.input.setAttribute('aria-expanded', 'false');
+  elements.input.removeAttribute('aria-activedescendant');
   searchResults = [];
   searchIndex = -1;
 }
@@ -186,14 +188,22 @@ function showResultsMessage(message) {
   elements.results.replaceChildren(createElement('li', { className: 'chart-result-message', text: message }));
   elements.results.hidden = false;
   elements.input.setAttribute('aria-expanded', 'true');
+  elements.input.removeAttribute('aria-activedescendant');
 }
 
 function highlightResult(index) {
   searchIndex = index;
+  let activeId = '';
   [...elements.results.querySelectorAll('[role="option"]')].forEach((node, position) => {
-    node.setAttribute('aria-selected', String(position === index));
-    if (position === index) node.scrollIntoView({ block: 'nearest' });
+    const selected = position === index;
+    node.setAttribute('aria-selected', String(selected));
+    if (selected) {
+      activeId = node.id;
+      node.scrollIntoView({ block: 'nearest' });
+    }
   });
+  if (activeId) elements.input.setAttribute('aria-activedescendant', activeId);
+  else elements.input.removeAttribute('aria-activedescendant');
 }
 
 function renderResults(results) {
@@ -203,7 +213,15 @@ function renderResults(results) {
     return;
   }
   const rows = searchResults.map((item, index) => {
-    const row = createElement('li', { className: 'chart-result', attributes: { role: 'option', 'aria-selected': 'false', 'data-index': String(index) } });
+    const row = createElement('li', {
+      className: 'chart-result',
+      attributes: {
+        id: `chart-search-option-${index}`,
+        role: 'option',
+        'aria-selected': 'false',
+        'data-index': String(index),
+      },
+    });
     row.append(
       createElement('strong', { className: 'chart-result-ticker', text: item.ticker }),
       createElement('span', { className: 'chart-result-name', text: item.name }),
@@ -396,11 +414,12 @@ function setToolButtons(tool) {
 
 function renderSelection(drawing) {
   elements.deleteButton.disabled = !drawing;
+  syncToolbarTabIndex();
   const active = drawing?.color ?? ui?.controller.getColor();
   elements.swatches.querySelectorAll('[data-color]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.color === active)));
 }
 
-function handleToolsClick(event) {
+async function handleToolsClick(event) {
   const toolButton = event.target.closest('[data-tool]');
   const actionButton = event.target.closest('[data-chart-action]');
   const swatch = event.target.closest('[data-color]');
@@ -421,12 +440,50 @@ function handleToolsClick(event) {
 
   const action = actionButton.dataset.chartAction;
   if (action === 'delete') ui.controller.deleteSelected();
-  else if (action === 'clear' && ui.controller.getDrawings().length > 0 && window.confirm(`Delete all drawings on ${settings.item.ticker} (${settings.currency})?`)) ui.controller.clearAll();
-  else if (action === 'magnet') {
+  else if (action === 'clear' && ui.controller.getDrawings().length > 0) {
+    const confirmed = await confirmAction({
+      title: 'Delete all drawings?',
+      message: `Remove every drawing on ${settings.item.ticker} (${settings.currency})?`,
+      confirmLabel: 'Delete all',
+      danger: true,
+    });
+    if (confirmed) ui.controller.clearAll();
+  } else if (action === 'magnet') {
     const next = actionButton.getAttribute('aria-pressed') !== 'true';
     actionButton.setAttribute('aria-pressed', String(next));
     ui.controller.setMagnet(next);
   }
+}
+
+function getToolbarButtons() {
+  return [...elements.tools.querySelectorAll('button')];
+}
+
+function syncToolbarTabIndex(activeButton = null) {
+  const buttons = getToolbarButtons();
+  const focusTarget = activeButton && !activeButton.disabled ? activeButton : buttons.find((button) => !button.disabled);
+  buttons.forEach((button) => {
+    button.tabIndex = button === focusTarget ? 0 : -1;
+  });
+}
+
+function handleToolbarKeydown(event) {
+  const buttons = getToolbarButtons().filter((button) => !button.disabled);
+  if (buttons.length === 0) return;
+
+  const currentIndex = buttons.indexOf(document.activeElement);
+  if (currentIndex === -1) return;
+
+  let nextIndex = -1;
+  if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % buttons.length;
+  else if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+  else if (event.key === 'Home') nextIndex = 0;
+  else if (event.key === 'End') nextIndex = buttons.length - 1;
+
+  if (nextIndex === -1) return;
+  event.preventDefault();
+  syncToolbarTabIndex(buttons[nextIndex]);
+  buttons[nextIndex].focus();
 }
 
 function handleDrawingsChange(drawings) {
@@ -492,6 +549,7 @@ function handleDocumentKey(event) {
 export function initChartView() {
   elements = {
     card: byId('chart-card'),
+    searchBox: byId('chart-search-box'),
     input: byId('chart-search-input'),
     results: byId('chart-search-results'),
     currency: byId('chart-currency'),
@@ -523,6 +581,7 @@ export function initChartView() {
       return button;
     }),
   );
+  syncToolbarTabIndex();
 
   elements.intervals.addEventListener('click', (event) => {
     const button = event.target.closest('[data-interval]');
@@ -549,11 +608,14 @@ export function initChartView() {
   });
   elements.input.addEventListener('input', handleSearchInput);
   elements.input.addEventListener('keydown', handleSearchKey);
-  elements.input.addEventListener('blur', () => setTimeout(hideResults, 150));
+  elements.searchBox.addEventListener('focusout', (event) => {
+    if (!elements.searchBox.contains(event.relatedTarget)) hideResults();
+  });
   elements.watchToggle.addEventListener('click', toggleWatch);
   elements.indicatorToggle.addEventListener('click', toggleIndicatorPanel);
   elements.indicatorPanel.addEventListener('change', handleIndicatorChange);
   elements.tools.addEventListener('click', handleToolsClick);
+  elements.tools.addEventListener('keydown', handleToolbarKeydown);
   elements.fullscreen.addEventListener('click', () => setFullscreen(!elements.card.classList.contains('is-fullscreen')));
   elements.retry.addEventListener('click', () => loadChartData());
   document.addEventListener('keydown', handleDocumentKey);

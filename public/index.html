@@ -79,6 +79,8 @@
       <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
       <symbol id="icon-backspace" viewBox="0 0 24 24"><path d="M9 5.5h10a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H9L3.5 12z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></symbol>
+      <symbol id="icon-clear-drawings" viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h5"/><path d="M14.5 13.5l5 5M19.5 13.5l-5 5"/></symbol>
+      <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.8-2.5 2.2-2.5 4"/><path d="M12 17.5v.01"/></symbol>
     </svg>
 
     <div class="loading-bar" id="loading-bar" aria-hidden="true" hidden><span></span></div>
@@ -90,7 +92,7 @@
         <header class="top-bar">
           <div class="brand">
             <img class="brand-mark" src="./assets/icons/icon.svg" alt="" width="32" height="32" />
-            <span class="brand-name">MYR Portfolio</span>
+            <h1 class="brand-name">MYR Portfolio</h1>
           </div>
 
           <p class="sync-status" id="sync-status" data-tone="busy" role="status">
@@ -110,6 +112,10 @@
             <button class="button button-quiet" type="button" data-action="export" aria-label="Export CSV" title="Export CSV">
               <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
               <span class="button-label">Export CSV</span>
+            </button>
+            <button class="button button-quiet" type="button" data-action="help" aria-label="Help and shortcuts" title="Help and shortcuts">
+              <svg class="icon" aria-hidden="true"><use href="#icon-help"></use></svg>
+              <span class="button-label">Help</span>
             </button>
             <button class="button button-primary only-wide" type="button" data-action="add-entry">
               <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
@@ -162,27 +168,27 @@
         <section class="tab-panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" data-panel="summary">
           <div class="metric-grid metric-grid-four">
             <article class="metric-card metric-card-lead">
-              <h3 class="metric-label">Total market value</h3>
+              <h2 class="metric-label">Total market value</h2>
               <p class="metric-value skeleton-target" id="metric-total-value">RM 0.00</p>
             </article>
             <article class="metric-card">
-              <h3 class="metric-label">Total cost basis</h3>
+              <h2 class="metric-label">Total cost basis</h2>
               <p class="metric-value skeleton-target" id="metric-cost-basis">RM 0.00</p>
             </article>
             <article class="metric-card">
-              <h3 class="metric-label">Unrealised P/L</h3>
+              <h2 class="metric-label">Unrealised P/L</h2>
               <p class="metric-value skeleton-target" id="metric-unrealised-pl">RM 0.00</p>
               <p class="metric-note"><span class="skeleton-target" id="metric-unrealised-pct">0.00%</span> of cost</p>
             </article>
             <article class="metric-card">
-              <h3 class="metric-label">Realised P/L</h3>
+              <h2 class="metric-label">Realised P/L</h2>
               <p class="metric-value skeleton-target" id="metric-realised-pl">RM 0.00</p>
             </article>
           </div>
 
           <div class="panel-grid">
             <article class="card chart-card">
-              <h3 class="card-title">Allocation by category</h3>
+              <h2 class="card-title">Allocation by category</h2>
               <div class="chart-box">
                 <canvas id="chart-summary-allocation" role="img" aria-label="Allocation by category"></canvas>
                 <p class="chart-empty" hidden>No holdings to chart yet.</p>
@@ -190,15 +196,15 @@
             </article>
 
             <article class="card table-card">
-              <h3 class="card-title">Categories</h3>
+              <h2 class="card-title">Categories</h2>
               <div class="table-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
               <div class="table-scroll"><table class="data-table" id="table-summary"></table></div>
             </article>
           </div>
 
           <article class="card table-card" id="broker-check">
-            <h3 class="card-title">Broker check</h3>
-            <p class="card-note" id="broker-check-status"></p>
+            <h2 class="card-title">Broker check</h2>
+            <div class="broker-status-list" id="broker-check-status" aria-live="polite"></div>
             <div class="table-scroll"><table class="data-table" id="table-broker-check"></table></div>
           </article>
         </section>
@@ -207,14 +213,14 @@
         <section class="tab-panel" id="panel-cash" role="tabpanel" aria-labelledby="tab-cash" data-panel="cash" hidden>
           <div class="metric-grid metric-grid-one">
             <article class="metric-card metric-card-lead">
-              <h3 class="metric-label">Total cash</h3>
+              <h2 class="metric-label">Total cash</h2>
               <p class="metric-value skeleton-target" id="metric-cash-total">RM 0.00</p>
             </article>
           </div>
 
           <div class="panel-grid">
             <article class="card chart-card">
-              <h3 class="card-title">Cash by account</h3>
+              <h2 class="card-title">Cash by account</h2>
               <div class="chart-box">
                 <canvas id="chart-cash-split" role="img" aria-label="Cash by account"></canvas>
                 <p class="chart-empty" hidden>No cash recorded yet.</p>
@@ -222,7 +228,7 @@
             </article>
 
             <article class="card table-card">
-              <h3 class="card-title">Cash accounts</h3>
+              <h2 class="card-title">Cash accounts</h2>
               <div class="table-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
               <div class="table-scroll"><table class="data-table" id="table-cash"></table></div>
             </article>
@@ -233,15 +239,15 @@
         <section class="tab-panel" id="panel-stocks" role="tabpanel" aria-labelledby="tab-stocks" data-panel="stocks" hidden>
           <div class="metric-grid metric-grid-three">
             <article class="metric-card metric-card-lead">
-              <h3 class="metric-label">ETF market value</h3>
+              <h2 class="metric-label">ETF market value</h2>
               <p class="metric-value skeleton-target" id="metric-stocks-value">RM 0.00</p>
             </article>
             <article class="metric-card">
-              <h3 class="metric-label">ETF cost basis</h3>
+              <h2 class="metric-label">ETF cost basis</h2>
               <p class="metric-value skeleton-target" id="metric-stocks-cost">RM 0.00</p>
             </article>
             <article class="metric-card">
-              <h3 class="metric-label">Unrealised P/L</h3>
+              <h2 class="metric-label">Unrealised P/L</h2>
               <p class="metric-value skeleton-target" id="metric-stocks-pl">RM 0.00</p>
               <p class="metric-note"><span class="skeleton-target" id="metric-stocks-pct">0.00%</span> of cost</p>
             </article>
@@ -249,28 +255,28 @@
 
           <div class="chart-grid chart-grid-four">
             <article class="card chart-card" id="card-stocks-moomoo">
-              <h3 class="card-title">Moomoo holdings</h3>
+              <h2 class="card-title">Moomoo holdings</h2>
               <div class="chart-box">
                 <canvas id="chart-stocks-moomoo" role="img" aria-label="Moomoo ETF holdings"></canvas>
                 <p class="chart-empty" hidden>No Moomoo ETFs yet.</p>
               </div>
             </article>
             <article class="card chart-card" id="card-stocks-webull">
-              <h3 class="card-title">Webull holdings</h3>
+              <h2 class="card-title">Webull holdings</h2>
               <div class="chart-box">
                 <canvas id="chart-stocks-webull" role="img" aria-label="Webull ETF holdings"></canvas>
                 <p class="chart-empty" hidden>No Webull ETFs yet.</p>
               </div>
             </article>
             <article class="card chart-card">
-              <h3 class="card-title">IBKR holdings</h3>
+              <h2 class="card-title">IBKR holdings</h2>
               <div class="chart-box">
                 <canvas id="chart-stocks-ibkr" role="img" aria-label="IBKR ETF holdings"></canvas>
                 <p class="chart-empty" hidden>No IBKR ETFs yet.</p>
               </div>
             </article>
             <article class="card chart-card">
-              <h3 class="card-title">Combined ETF portfolio</h3>
+              <h2 class="card-title">Combined ETF portfolio</h2>
               <div class="chart-box">
                 <canvas id="chart-stocks-combined" role="img" aria-label="Combined ETF portfolio"></canvas>
                 <p class="chart-empty" hidden>No ETFs yet.</p>
@@ -279,7 +285,7 @@
           </div>
 
           <article class="card table-card">
-            <h3 class="card-title">US ETF holdings</h3>
+            <h2 class="card-title">US ETF holdings</h2>
             <div class="table-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="table-scroll"><table class="data-table" id="table-stocks"></table></div>
           </article>
@@ -289,15 +295,15 @@
         <section class="tab-panel" id="panel-mmf" role="tabpanel" aria-labelledby="tab-mmf" data-panel="mmf" hidden>
           <div class="metric-grid metric-grid-three">
             <article class="metric-card metric-card-lead">
-              <h3 class="metric-label">Fund balance</h3>
+              <h2 class="metric-label">Fund balance</h2>
               <p class="metric-value skeleton-target" id="metric-mmf-balance">RM 0.00</p>
             </article>
             <article class="metric-card">
-              <h3 class="metric-label">Principal</h3>
+              <h2 class="metric-label">Principal</h2>
               <p class="metric-value skeleton-target" id="metric-mmf-principal">RM 0.00</p>
             </article>
             <article class="metric-card">
-              <h3 class="metric-label">Gain</h3>
+              <h2 class="metric-label">Gain</h2>
               <p class="metric-value skeleton-target" id="metric-mmf-gain">RM 0.00</p>
               <p class="metric-note"><span class="skeleton-target" id="metric-mmf-pct">0.00%</span> of principal</p>
             </article>
@@ -305,7 +311,7 @@
 
           <article class="card table-card">
             <div class="card-toolbar">
-              <h3 class="card-title">Money market funds</h3>
+              <h2 class="card-title">Money market funds</h2>
               <button class="button button-primary" type="button" data-action="add-entry" data-kind="mmf_gain">Add gain</button>
             </div>
             <div class="table-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -317,36 +323,36 @@
         <section class="tab-panel" id="panel-crypto" role="tabpanel" aria-labelledby="tab-crypto" data-panel="crypto" hidden>
           <div class="metric-grid metric-grid-three">
             <article class="metric-card metric-card-lead">
-              <h3 class="metric-label">Crypto market value</h3>
+              <h2 class="metric-label">Crypto market value</h2>
               <p class="metric-value skeleton-target" id="metric-crypto-value">RM 0.00</p>
             </article>
             <article class="metric-card">
-              <h3 class="metric-label">Unrealised P/L</h3>
+              <h2 class="metric-label">Unrealised P/L</h2>
               <p class="metric-value skeleton-target" id="metric-crypto-unrealised">RM 0.00</p>
             </article>
             <article class="metric-card">
-              <h3 class="metric-label">Realised P/L</h3>
+              <h2 class="metric-label">Realised P/L</h2>
               <p class="metric-value skeleton-target" id="metric-crypto-realised">RM 0.00</p>
             </article>
           </div>
 
           <div class="chart-grid">
             <article class="card chart-card">
-              <h3 class="card-title">Luno holdings</h3>
+              <h2 class="card-title">Luno holdings</h2>
               <div class="chart-box">
                 <canvas id="chart-crypto-luno" role="img" aria-label="Luno holdings"></canvas>
                 <p class="chart-empty" hidden>No Luno crypto yet.</p>
               </div>
             </article>
             <article class="card chart-card">
-              <h3 class="card-title">Pionex spot holdings</h3>
+              <h2 class="card-title">Pionex spot holdings</h2>
               <div class="chart-box">
                 <canvas id="chart-crypto-pionex" role="img" aria-label="Pionex spot holdings"></canvas>
                 <p class="chart-empty" hidden>No Pionex crypto yet.</p>
               </div>
             </article>
             <article class="card chart-card">
-              <h3 class="card-title">Combined crypto portfolio</h3>
+              <h2 class="card-title">Combined crypto portfolio</h2>
               <div class="chart-box">
                 <canvas id="chart-crypto-combined" role="img" aria-label="Combined crypto portfolio"></canvas>
                 <p class="chart-empty" hidden>No crypto yet.</p>
@@ -355,7 +361,7 @@
           </div>
 
           <article class="card table-card">
-            <h3 class="card-title">Asset details</h3>
+            <h2 class="card-title">Asset details</h2>
             <div class="table-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             <div class="table-scroll"><table class="data-table" id="table-crypto"></table></div>
           </article>
@@ -363,16 +369,17 @@
 
         <!-- Chart -->
         <section class="tab-panel" id="panel-chart" role="tabpanel" aria-labelledby="tab-chart" data-panel="chart" hidden>
+          <h2 class="visually-hidden">Price chart</h2>
           <article class="card candle-card" id="chart-card">
             <div class="chart-topbar">
-              <div class="chart-search">
+              <div class="chart-search" id="chart-search-box">
                 <label class="visually-hidden" for="chart-search-input">Search stocks, ETFs and coins</label>
-                <input id="chart-search-input" type="search" placeholder="Search stocks, ETFs and coins" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="chart-search-results" />
+                <input id="chart-search-input" type="search" placeholder="Search stocks, ETFs and coins" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="chart-search-results" />
                 <ul class="chart-search-results" id="chart-search-results" role="listbox" hidden></ul>
               </div>
-              <div class="chart-segmented" id="chart-currency" role="group" aria-label="Chart currency">
+              <div class="chart-segmented" id="chart-currency" role="group" aria-label="Candle currency">
+                <button type="button" data-chart-currency="MYR" aria-pressed="false">RM</button>
                 <button type="button" data-chart-currency="USD" aria-pressed="false">USD</button>
-                <button type="button" data-chart-currency="MYR" aria-pressed="false">MYR</button>
               </div>
               <button class="chart-icon-button" type="button" id="chart-watch-toggle" aria-pressed="false" aria-label="Watchlist" title="Add to watchlist">
                 <svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg>
@@ -439,7 +446,7 @@
                   <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg>
                 </button>
                 <button class="chart-icon-button" type="button" data-chart-action="clear" aria-label="Delete all drawings on this asset" title="Delete all drawings on this asset">
-                  <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-clear-drawings"></use></svg>
                 </button>
               </div>
 
@@ -462,10 +469,16 @@
         <section class="tab-panel" id="panel-transactions" role="tabpanel" aria-labelledby="tab-transactions" data-panel="transactions" hidden>
           <article class="card table-card">
             <div class="card-toolbar">
-              <h3 class="card-title">Transactions</h3>
-              <div class="toolbar-field">
-                <label class="visually-hidden" for="transactions-filter">Filter by type</label>
-                <select id="transactions-filter"></select>
+              <h2 class="card-title">Transactions</h2>
+              <div class="toolbar-controls">
+                <div class="toolbar-field">
+                  <label class="visually-hidden" for="transactions-search">Search transactions</label>
+                  <input id="transactions-search" type="search" placeholder="Search asset, broker or note" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="toolbar-field">
+                  <label class="visually-hidden" for="transactions-filter">Filter by type</label>
+                  <select id="transactions-filter"></select>
+                </div>
               </div>
             </div>
             <div class="table-scroll"><table class="data-table" id="table-transactions"></table></div>
@@ -703,6 +716,49 @@
           <p class="form-error" id="entry-error" role="alert" hidden></p>
           <button class="button button-primary button-block" type="submit" id="entry-submit">Save entry</button>
         </form>
+      </div>
+    </div>
+
+    <!-- Confirmation modal -->
+    <div class="overlay overlay-center" id="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+      <div class="overlay-panel">
+        <h2 class="overlay-title" id="confirm-title">Confirm</h2>
+        <p class="overlay-text" id="confirm-message"></p>
+        <div class="confirm-actions">
+          <button class="button button-quiet" type="button" id="confirm-cancel">Cancel</button>
+          <button class="button button-primary" type="button" id="confirm-accept">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help & keyboard shortcuts -->
+    <div class="overlay overlay-center" id="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+      <div class="overlay-panel">
+        <div class="drawer-header">
+          <h2 class="overlay-title" id="help-title">How MYR Portfolio works</h2>
+          <button class="button button-icon" type="button" data-overlay-close aria-label="Close">
+            <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+        <dl class="help-list">
+          <div>
+            <dt>Weighted-average cost</dt>
+            <dd>Every purchase adds to your position cost in RM (fees included). Sales and outgoing transfers realise profit or loss against that average cost.</dd>
+          </div>
+          <div>
+            <dt>Display vs. candle currency</dt>
+            <dd>The RM / USD toggle in the top bar converts your portfolio totals. The Chart tab has its own RM / USD switch that converts each candle at its historical rate.</dd>
+          </div>
+          <div>
+            <dt>Broker sync &amp; Reconcile</dt>
+            <dd>Luno and Pionex sync automatically via Cloudflare Workers; IBKR reports the previous business day. Use Reconcile on any differing row in Broker check to pre-fill an adjustment or trade.</dd>
+          </div>
+          <div>
+            <dt>Keyboard shortcuts</dt>
+            <dd>N: Add entry · R: Refresh prices · /: Search chart asset · ?: Open this guide · Esc: Cancel tool or close dialog.</dd>
+          </div>
+        </dl>
+        <button class="button button-primary button-block" type="button" data-overlay-close>Got it</button>
       </div>
     </div>
 

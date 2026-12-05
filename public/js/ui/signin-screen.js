@@ -3,6 +3,7 @@
 import { clearAllSavedData } from '../services/auth.js';
 import { signIn } from '../services/database.js';
 import { byId } from './dom.js';
+import { confirmAction } from './confirm-dialog.js';
 import { createOverlay } from './overlay.js';
 
 export function initSigninScreen({ onSignedIn }) {
@@ -30,6 +31,8 @@ export function initSigninScreen({ onSignedIn }) {
 
     const email = emailInput.value.trim();
     const password = passwordInput.value;
+    emailInput.setAttribute('aria-invalid', String(!email));
+    passwordInput.setAttribute('aria-invalid', String(!password));
     if (!email || !password) {
       showError('Enter your email and password.');
       return;
@@ -39,7 +42,7 @@ export function initSigninScreen({ onSignedIn }) {
     try {
       await signIn(email, password);
       form.reset();
-      overlay.close();
+      overlay.close({ force: true });
       onSignedIn();
     } catch (error) {
       passwordInput.value = '';
@@ -49,8 +52,18 @@ export function initSigninScreen({ onSignedIn }) {
     }
   });
 
-  byId('signin-reset').addEventListener('click', () => {
-    if (window.confirm('Reset credentials? The Supabase details and the PIN saved on this device will be deleted.')) {
+  [emailInput, passwordInput].forEach((input) => {
+    input.addEventListener('input', () => input.removeAttribute('aria-invalid'));
+  });
+
+  byId('signin-reset').addEventListener('click', async () => {
+    const confirmed = await confirmAction({
+      title: 'Reset credentials?',
+      message: 'The Supabase details and the PIN saved on this device will be deleted.',
+      confirmLabel: 'Reset credentials',
+      danger: true,
+    });
+    if (confirmed) {
       clearAllSavedData();
       window.location.reload();
     }
@@ -60,6 +73,8 @@ export function initSigninScreen({ onSignedIn }) {
   function show(message = '') {
     messageBox.textContent = message;
     messageBox.hidden = !message;
+    emailInput.removeAttribute('aria-invalid');
+    passwordInput.removeAttribute('aria-invalid');
     showError('');
     overlay.open({ focusSelector: '#signin-email' });
   }

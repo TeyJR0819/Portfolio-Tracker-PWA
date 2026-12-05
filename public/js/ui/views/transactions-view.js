@@ -21,6 +21,7 @@ const TYPE_NAMES = Object.freeze({
 
 const ALL_TYPES = 'all';
 let activeFilter = ALL_TYPES;
+let searchQuery = '';
 
 function describe(record) {
   const unit = record.currency === 'MYR' ? 'RM' : record.currency;
@@ -83,9 +84,27 @@ const COLUMNS = Object.freeze([
   { label: 'Note', render: (row) => row.note },
 ]);
 
-// Fills the type filter and calls onFilter when it changes.
+function matchesSearch(record, query) {
+  if (!query) return true;
+  const text = [
+    record.tradeDate,
+    TYPE_NAMES[record.kind] ?? record.kind,
+    record.asset,
+    record.broker,
+    record.fromAccount,
+    record.toAccount,
+    record.note,
+  ]
+    .join(' ')
+    .toLowerCase();
+  return text.includes(query);
+}
+
+// Fills the type filter, attaches the search box, and calls onFilter when either changes.
 export function initTransactionsView({ onFilter }) {
   const select = byId('transactions-filter');
+  const search = byId('transactions-search');
+
   select.replaceChildren(
     createElement('option', { text: 'All types', attributes: { value: ALL_TYPES } }),
     ...ENTRY_KINDS.map(({ kind }) => createElement('option', { text: TYPE_NAMES[kind], attributes: { value: kind } })),
@@ -94,14 +113,23 @@ export function initTransactionsView({ onFilter }) {
     activeFilter = select.value;
     onFilter();
   });
+  search.addEventListener('input', () => {
+    searchQuery = search.value.trim().toLowerCase();
+    onFilter();
+  });
 }
 
 export function renderTransactionsView({ transactions, transactionsError }) {
-  const rows = activeFilter === ALL_TYPES ? transactions : transactions.filter((record) => record.kind === activeFilter);
+  const rows = transactions.filter(
+    (record) => (activeFilter === ALL_TYPES || record.kind === activeFilter) && matchesSearch(record, searchQuery),
+  );
+  const isFiltered = activeFilter !== ALL_TYPES || searchQuery !== '';
 
   renderTable('table-transactions', {
     columns: COLUMNS,
     rows,
-    emptyMessage: transactionsError || 'No transactions yet. Choose Add entry to record one.',
+    emptyMessage:
+      transactionsError ||
+      (isFiltered ? 'No transactions match this filter.' : 'No transactions yet. Choose Add entry to record one.'),
   });
 }

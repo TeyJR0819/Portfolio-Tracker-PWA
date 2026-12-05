@@ -12,11 +12,16 @@ export function initSetupWizard({ onComplete }) {
   const submitButton = byId('setup-submit');
   const errorBox = byId('setup-error');
   const pinInputs = [byId('setup-pin'), byId('setup-pin-confirm')];
+  const allInputs = [byId('setup-url'), byId('setup-key'), ...pinInputs];
   const databaseFields = document.querySelectorAll('[data-database-field]');
 
   function showError(message) {
     errorBox.textContent = message;
     errorBox.hidden = !message;
+  }
+
+  function clearInvalid() {
+    allInputs.forEach((input) => input.removeAttribute('aria-invalid'));
   }
 
   function setBusy(isBusy) {
@@ -25,10 +30,22 @@ export function initSetupWizard({ onComplete }) {
   }
 
   function validate({ databaseUrl, databaseKey, pin, pinConfirm }) {
-    if (!isValidDatabaseUrl(databaseUrl)) return 'The project URL must start with https://.';
-    if (databaseKey.length < 20) return 'The anon key looks too short. Copy the whole key.';
-    if (!isValidPin(pin)) return 'The PIN must contain exactly 4 digits.';
-    if (pin !== pinConfirm) return 'The two PIN entries do not match.';
+    if (!isValidDatabaseUrl(databaseUrl)) {
+      byId('setup-url').setAttribute('aria-invalid', 'true');
+      return 'The project URL must start with https://.';
+    }
+    if (databaseKey.length < 20) {
+      byId('setup-key').setAttribute('aria-invalid', 'true');
+      return 'The anon key looks too short. Copy the whole key.';
+    }
+    if (!isValidPin(pin)) {
+      byId('setup-pin').setAttribute('aria-invalid', 'true');
+      return 'The PIN must contain exactly 4 digits.';
+    }
+    if (pin !== pinConfirm) {
+      byId('setup-pin-confirm').setAttribute('aria-invalid', 'true');
+      return 'The two PIN entries do not match.';
+    }
     return '';
   }
 
@@ -39,9 +56,14 @@ export function initSetupWizard({ onComplete }) {
     });
   });
 
+  allInputs.forEach((input) => {
+    input.addEventListener('input', () => input.removeAttribute('aria-invalid'));
+  });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     showError('');
+    clearInvalid();
 
     const values = {
       databaseUrl: byId('setup-url').value.trim(),
@@ -74,13 +96,16 @@ export function initSetupWizard({ onComplete }) {
 
     startSession({ remember: false });
     form.reset();
+    clearInvalid();
     setBusy(false);
-    overlay.close();
+    overlay.close({ force: true });
     onComplete();
   });
 
   // shared: { databaseUrl, databaseKey } from the Worker, or null to ask for them.
   function show(shared = null) {
+    clearInvalid();
+    showError('');
     databaseFields.forEach((field) => {
       field.hidden = Boolean(shared);
     });

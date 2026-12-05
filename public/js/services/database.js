@@ -72,10 +72,10 @@ export function describeDatabaseError(error) {
     return 'The table "portfolio" was not found in this Supabase project.';
   }
   if (code === '42501' || /row-level security/i.test(message)) {
-    return 'Supabase blocked this request. Add a Row Level Security policy for the portfolio table (see README).';
+    return 'Supabase blocked this request. Check that your owner Row Level Security policy for the portfolio table matches your signed-in User UID.';
   }
   if (code === 'PGRST116') {
-    return 'Supabase did not apply the change. Check that the Row Level Security policy allows updates (see README).';
+    return 'Supabase did not apply the change. Check that your Row Level Security policy allows updates for your signed-in User UID.';
   }
   return message || 'An unknown database error occurred.';
 }
@@ -202,10 +202,10 @@ export function savePosition(position) {
 function describeTransactionsError(error) {
   const message = String(error?.message ?? error ?? '');
   if (error?.code === 'PGRST205' || error?.code === '42P01' || /could not find the table/i.test(message)) {
-    return 'The "transactions" table does not exist yet. Run the SQL in the README (section "Transactions table"), then press Refresh.';
+    return 'The "transactions" table does not exist yet in Supabase. Create it in the SQL Editor, then press Refresh.';
   }
   if (error?.code === '42501' || /row-level security/i.test(message)) {
-    return 'Supabase blocked the "transactions" table. Add the policies from the README (section "Transactions table").';
+    return 'Supabase blocked the "transactions" table. Check that your owner Row Level Security policies allow select and insert.';
   }
   return describeDatabaseError(error);
 }

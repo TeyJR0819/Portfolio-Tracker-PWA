@@ -4,6 +4,7 @@ import { PIN_LOCKOUT_SECONDS, PIN_MAX_ATTEMPTS } from '../config.js';
 import { clearAllSavedData, endSession, getCredentials, startSession, verifyPin } from '../services/auth.js';
 import { connectDatabase, signOut } from '../services/database.js';
 import { byId, setText } from './dom.js';
+import { confirmAction } from './confirm-dialog.js';
 import { createOverlay } from './overlay.js';
 
 const PIN_LENGTH = 4;
@@ -71,7 +72,7 @@ export function initLockScreen({ onUnlock }) {
       startSession({ remember: rememberBox.checked });
       setTimeout(() => {
         document.removeEventListener('keydown', handleKeydown);
-        overlay.close();
+        overlay.close({ force: true });
         onUnlock();
       }, SUCCESS_DELAY_MS);
       return;
@@ -106,6 +107,7 @@ export function initLockScreen({ onUnlock }) {
   }
 
   function handleKeydown(event) {
+    if (!byId('confirm-dialog').hidden) return;
     if (/^\d$/.test(event.key)) addDigit(event.key);
     else if (event.key === 'Backspace') removeDigit();
   }
@@ -128,9 +130,14 @@ export function initLockScreen({ onUnlock }) {
     window.location.reload();
   });
 
-  byId('lock-reset').addEventListener('click', () => {
-    const message = 'Reset credentials? The Supabase details and the PIN saved on this device will be deleted.';
-    if (window.confirm(message)) {
+  byId('lock-reset').addEventListener('click', async () => {
+    const confirmed = await confirmAction({
+      title: 'Reset credentials?',
+      message: 'The Supabase details and the PIN saved on this device will be deleted.',
+      confirmLabel: 'Reset credentials',
+      danger: true,
+    });
+    if (confirmed) {
       clearAllSavedData();
       window.location.reload();
     }

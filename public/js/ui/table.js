@@ -7,6 +7,8 @@
 //   numeric : right-aligns the column
 //   tone    : (row) => number; colours the cell green, red or neutral by sign
 //   swatch  : (row) => colour for a small dot before the text
+//   badge   : (row) => { text, tone } rendered as a status pill
+//   action  : (row) => { label, onClick, ariaLabel? } rendered as a compact button
 //   footer  : (totals) => text shown in the total row
 
 import { getTone } from '../logic/format.js';
@@ -19,7 +21,7 @@ function createCell(column, isFirst) {
   });
 }
 
-function createRow(columns, getText, toneSource, swatchSource) {
+function createRow(columns, getText, toneSource, swatchSource, rowSource) {
   const row = createElement('tr');
 
   columns.forEach((column, index) => {
@@ -31,7 +33,29 @@ function createRow(columns, getText, toneSource, swatchSource) {
       cell.append(dot);
     }
 
-    cell.append(document.createTextNode(getText(column)));
+    if (column.action && rowSource) {
+      const spec = column.action(rowSource);
+      if (spec) {
+        const button = createElement('button', {
+          className: 'button-table',
+          text: spec.label,
+          attributes: { type: 'button', ...(spec.ariaLabel ? { 'aria-label': spec.ariaLabel } : {}) },
+        });
+        button.addEventListener('click', () => spec.onClick(rowSource));
+        cell.append(button);
+      }
+    } else if (column.badge && rowSource) {
+      const badge = column.badge(rowSource);
+      cell.append(
+        createElement('span', {
+          className: 'status-badge',
+          text: badge.text,
+          attributes: { 'data-tone': badge.tone },
+        }),
+      );
+    } else {
+      cell.append(document.createTextNode(getText(column)));
+    }
 
     if (column.tone && toneSource) setTone(cell, getTone(column.tone(toneSource)));
     row.append(cell);
@@ -65,7 +89,7 @@ export function renderTable(tableId, { columns, rows, totals = null, emptyMessag
     body.append(emptyRow);
   }
   rows.forEach((row) => {
-    body.append(createRow(columns, (column) => column.render(row), row, row));
+    body.append(createRow(columns, (column) => column.render(row), row, row, row));
   });
 
   const sections = [head, body];
@@ -77,6 +101,7 @@ export function renderTable(tableId, { columns, rows, totals = null, emptyMessag
       columns,
       (column) => (hasFooter(column) ? column.footer(totals) : ''),
       totals,
+      null,
       null,
     );
     foot.append(footRow);

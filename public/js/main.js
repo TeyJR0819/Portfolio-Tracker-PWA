@@ -31,10 +31,12 @@ import {
   updateState,
 } from './state.js';
 import { destroyAllCharts } from './ui/charts.js';
+import { setBrokerReconcileHandler } from './ui/broker-check.js';
 import { byId } from './ui/dom.js';
 import { initCurrencyToggle, renderCurrencyToggle } from './ui/currency-toggle.js';
 import { initEntryDrawer } from './ui/entry-drawer.js';
 import { initLockScreen } from './ui/lock-screen.js';
+import { createOverlay, hasOpenOverlay } from './ui/overlay.js';
 import { initSetupWizard } from './ui/setup-wizard.js';
 import { initSigninScreen } from './ui/signin-screen.js';
 import {
@@ -55,6 +57,7 @@ let lockScreen = null;
 let setupWizard = null;
 let signinScreen = null;
 let entryDrawer = null;
+let helpDialog = null;
 let tabs = null;
 let refreshTimer = null;
 let isRefreshing = false;
@@ -65,9 +68,10 @@ function render() {
   const state = getState();
   const shown = getDisplayCurrency();
   const portfolio = getPortfolio();
+  const usdRate = getUsdRate();
 
   setMoneyUnit(shown === 'USD' ? 'USD' : 'RM');
-  renderCurrencyToggle({ shown, hasRate: Boolean(getUsdRate()) });
+  renderCurrencyToggle({ shown, hasRate: Boolean(usdRate) });
   VIEWS[state.activeTab]({
     ...portfolio,
     transactions: state.transactions,
@@ -75,7 +79,7 @@ function render() {
     positions: state.positions,
     brokerSync: state.brokerSync,
   });
-  renderStatus(state, getBasePortfolio().holdings);
+  renderStatus(state, getBasePortfolio().holdings, usdRate);
 }
 
 function changeDisplayCurrency(currency) {
@@ -192,11 +196,19 @@ function openAddEntry(button) {
   entryDrawer.open({ kind: button?.dataset.kind });
 }
 
+function openReconcileEntry(prefill) {
+  if (getState().dataInfo?.isOffline) {
+    showToast('You are viewing a saved copy. Reconnect before reconciling.', 'warning');
+    return;
+  }
+  entryDrawer.open(prefill);
+}
+
 // Puts the saved balances (and the new history line) into the screen without reloading everything.
 function handleEntrySaved({ positions: savedPositions, transaction, logError }) {
-  const byId = new Map(getState().positions.map((position) => [position.id, position]));
-  savedPositions.forEach((position) => byId.set(position.id, position));
-  const nextPositions = [...byId.values()];
+  const byPositionId = new Map(getState().positions.map((position) => [position.id, position]));
+  savedPositions.forEach((position) => byPositionId.set(position.id, position));
+  const nextPositions = [...byPositionId.values()];
 
   cachePositions(nextPositions);
   updateState({
@@ -223,12 +235,33 @@ const ACTIONS = {
   refresh: () => refreshAll({ forcePrices: true }),
   retry: () => refreshAll(),
   export: exportCsv,
+  help: () => helpDialog?.open(),
   'add-entry': openAddEntry,
 };
 
 function handleActionClick(event) {
   const button = event.target.closest('[data-action]');
   if (button) ACTIONS[button.dataset.action]?.(button);
+}
+
+function handleGlobalKeydown(event) {
+  if (event.metaKey || event.ctrlKey || event.altKey || hasOpenOverlay() || byId('app').hidden) return;
+  const target = event.target;
+  if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) return;
+
+  if (event.key === '?') {
+    event.preventDefault();
+    helpDialog?.open();
+  } else if (event.key === 'n' || event.key === 'N') {
+    event.preventDefault();
+    openAddEntry();
+  } else if (event.key === 'r' || event.key === 'R') {
+    event.preventDefault();
+    refreshAll({ forcePrices: true });
+  } else if (event.key === '/' && getState().activeTab === 'chart') {
+    event.preventDefault();
+    byId('chart-search-input').focus();
+  }
 }
 
 // ---------- Start-up ----------
@@ -238,7 +271,7 @@ async function boot() {
 
   if (!window.Chart || !window.supabase || !window.LightweightCharts) {
     showFatalError(
-      'A required library did not load. Check your internet connection and reload the page. If it keeps failing, see the Troubleshooting section of the README.',
+      'A required chart or database library did not load. Check your internet connection and reload the page.',
     );
     return;
   }
@@ -247,6 +280,8 @@ async function boot() {
   signinScreen = initSigninScreen({ onSignedIn: startDashboard });
   lockScreen = initLockScreen({ onUnlock: startDashboard });
   entryDrawer = initEntryDrawer({ onSaved: handleEntrySaved });
+  helpDialog = createOverlay('help-dialog');
+  setBrokerReconcileHandler(openReconcileEntry);
   tabs = initTabs({
     onChange: (name) => {
       destroyAllCharts();
@@ -262,6 +297,7 @@ async function boot() {
 
   subscribe(render);
   document.addEventListener('click', handleActionClick);
+  document.addEventListener('keydown', handleGlobalKeydown);
 
   if (!hasCredentials()) setupWizard.show(await loadSharedConfig());
   else if (isSessionActive()) startDashboard();
