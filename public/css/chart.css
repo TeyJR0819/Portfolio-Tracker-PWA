@@ -333,8 +333,10 @@
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.chart-swatch:hover {
-  transform: scale(1.12);
+@media (hover: hover) {
+  .chart-swatch:hover {
+    transform: scale(1.12);
+  }
 }
 
 .chart-swatch[aria-pressed='true']::after {
@@ -474,6 +476,38 @@
 @media (max-width: 40rem) {
   .candle-card {
     padding: var(--space-2);
+  }
+
+  .chart-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chart-tools {
+    flex-direction: row;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chart-tools::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chart-tools .chart-icon-button,
+  .chart-swatch {
+    flex: none;
+  }
+
+  .chart-swatches {
+    flex-direction: row;
+    flex: none;
+  }
+
+  .chart-tools-divider {
+    width: 1px;
+    height: 1.6rem;
+    margin: 0 var(--space-1);
+    flex: none;
   }
 
   .chart-canvas {

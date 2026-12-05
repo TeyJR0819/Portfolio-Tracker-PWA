@@ -475,8 +475,8 @@ function handleToolbarKeydown(event) {
   if (currentIndex === -1) return;
 
   let nextIndex = -1;
-  if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % buttons.length;
-  else if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+  if (event.key === 'ArrowDown' || event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % buttons.length;
+  else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
   else if (event.key === 'Home') nextIndex = 0;
   else if (event.key === 'End') nextIndex = buttons.length - 1;
 
@@ -484,6 +484,11 @@ function handleToolbarKeydown(event) {
   event.preventDefault();
   syncToolbarTabIndex(buttons[nextIndex]);
   buttons[nextIndex].focus();
+}
+
+function syncToolbarOrientation() {
+  const isCompact = window.matchMedia('(max-width: 40rem)').matches;
+  elements.tools.setAttribute('aria-orientation', isCompact ? 'horizontal' : 'vertical');
 }
 
 function handleDrawingsChange(drawings) {
@@ -582,6 +587,8 @@ export function initChartView() {
     }),
   );
   syncToolbarTabIndex();
+  syncToolbarOrientation();
+  window.matchMedia('(max-width: 40rem)').addEventListener('change', syncToolbarOrientation);
 
   elements.intervals.addEventListener('click', (event) => {
     const button = event.target.closest('[data-interval]');

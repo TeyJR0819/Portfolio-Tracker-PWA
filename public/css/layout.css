@@ -209,9 +209,73 @@
   }
 }
 
-/* Phones and tablets: hide the text beside header icons */
-@media (max-width: 63.99rem) {
-  .button-label {
+/* Mobile overflow menu (< 40rem) and compact labels (< 64rem) */
+.top-menu {
+  position: relative;
+}
+
+.top-menu-items {
+  display: none;
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 30;
+  min-width: 12.5rem;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-raised);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+}
+
+.top-menu.is-open .top-menu-items {
+  display: grid;
+  gap: 2px;
+}
+
+.top-menu-items .button {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0 var(--space-3);
+  color: var(--color-text);
+}
+
+@media (min-width: 40rem) {
+  .top-menu,
+  .top-menu-items {
+    display: contents;
+  }
+
+  .top-menu-toggle {
     display: none;
+  }
+
+  .top-menu-items .button {
+    width: auto;
+    justify-content: center;
+    color: var(--color-text-muted);
+  }
+}
+
+/* Phones and tablets: hide the text beside inline header icons (keep visible inside overflow menu) */
+@media (max-width: 63.99rem) {
+  .top-actions > .button .button-label,
+  .top-menu-items .button-label {
+    display: none;
+  }
+
+  .top-menu.is-open .top-menu-items .button-label {
+    display: inline;
+  }
+}
+
+@media (max-width: 25rem) {
+  .top-bar {
+    padding-inline: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .content {
+    padding-inline: var(--space-3);
   }
 }

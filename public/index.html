@@ -81,6 +81,7 @@
       <symbol id="icon-backspace" viewBox="0 0 24 24"><path d="M9 5.5h10a1.5 1.5 0 011.5 1.5v10a1.5 1.5 0 01-1.5 1.5H9L3.5 12z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></symbol>
       <symbol id="icon-clear-drawings" viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h5"/><path d="M14.5 13.5l5 5M19.5 13.5l-5 5"/></symbol>
       <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.8-2.5 2.2-2.5 4"/><path d="M12 17.5v.01"/></symbol>
+      <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
     </svg>
 
     <div class="loading-bar" id="loading-bar" aria-hidden="true" hidden><span></span></div>
@@ -109,21 +110,28 @@
               <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
               <span class="button-label">Refresh</span>
             </button>
-            <button class="button button-quiet" type="button" data-action="export" aria-label="Export CSV" title="Export CSV">
-              <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
-              <span class="button-label">Export CSV</span>
-            </button>
-            <button class="button button-quiet" type="button" data-action="help" aria-label="Help and shortcuts" title="Help and shortcuts">
-              <svg class="icon" aria-hidden="true"><use href="#icon-help"></use></svg>
-              <span class="button-label">Help</span>
-            </button>
+            <div class="top-menu" id="top-menu">
+              <button class="button button-quiet top-menu-toggle" type="button" id="more-menu-toggle" aria-expanded="false" aria-controls="top-menu-items" aria-haspopup="true" aria-label="More actions" title="More actions">
+                <svg class="icon" aria-hidden="true"><use href="#icon-more"></use></svg>
+              </button>
+              <div class="top-menu-items" id="top-menu-items">
+                <button class="button button-quiet" type="button" data-action="export" aria-label="Export CSV" title="Export CSV">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+                  <span class="button-label">Export CSV</span>
+                </button>
+                <button class="button button-quiet" type="button" data-action="help" aria-label="Help and shortcuts" title="Help and shortcuts">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-help"></use></svg>
+                  <span class="button-label">Help</span>
+                </button>
+                <button class="button button-quiet" type="button" data-action="lock" aria-label="Lock dashboard" title="Lock dashboard">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>
+                  <span class="button-label">Lock dashboard</span>
+                </button>
+              </div>
+            </div>
             <button class="button button-primary only-wide" type="button" data-action="add-entry">
               <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
               <span>Add entry</span>
-            </button>
-            <button class="button button-quiet" type="button" data-action="lock" aria-label="Lock dashboard" title="Lock dashboard">
-              <svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>
-              <span class="button-label">Lock dashboard</span>
             </button>
           </div>
         </header>

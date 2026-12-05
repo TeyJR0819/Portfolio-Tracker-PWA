@@ -264,6 +264,38 @@ function handleGlobalKeydown(event) {
   }
 }
 
+function initMoreMenu() {
+  const menu = byId('top-menu');
+  const toggle = byId('more-menu-toggle');
+  if (!menu || !toggle) return;
+
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setOpen(!menu.classList.contains('is-open'));
+  });
+
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('[data-action]')) setOpen(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (menu.classList.contains('is-open') && !menu.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+      event.preventDefault();
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+}
+
 // ---------- Start-up ----------
 
 async function boot() {
@@ -290,6 +322,7 @@ async function boot() {
     },
   });
 
+  initMoreMenu();
   initCurrencyToggle({ onChange: changeDisplayCurrency });
   initTransactionsView({ onFilter: render });
   initChartView();
